@@ -10,7 +10,7 @@ func NewUnionFind(n int) *UnionFind {
 		parent: make([]int, n),
 		size:   make([]int, n),
 	}
-	for i := 0; i < n; i++ {
+	for i := range n {
 		uf.parent[i] = i
 		uf.size[i] = 1
 	}
