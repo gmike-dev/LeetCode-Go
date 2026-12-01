@@ -1,4 +1,4 @@
-package n1201_ugly_number_iii
+package v1
 
 import (
 	"testing"

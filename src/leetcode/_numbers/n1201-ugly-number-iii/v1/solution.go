@@ -1,4 +1,4 @@
-package n1201_ugly_number_iii
+package v1
 
 func nthUglyNumber(n int, a int, b int, c int) int {
 	ab, bc, ac := lcm(a, b), lcm(b, c), lcm(a, c)
