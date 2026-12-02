@@ -1,9 +1,5 @@
 package n1202_smallest_string_with_swaps
 
-import (
-	"slices"
-)
-
 func smallestStringWithSwaps(s string, pairs [][]int) string {
 	n := len(s)
 	uf := NewUnionFind(n)
@@ -11,48 +7,60 @@ func smallestStringWithSwaps(s string, pairs [][]int) string {
 		u, v := p[0], p[1]
 		uf.Union(u, v)
 	}
-	groups := make(map[int][]int)
+	groups := make(map[int][]byte)
 	for i := range n {
 		g := uf.Find(i)
-		groups[g] = append(groups[g], i)
+		groups[g] = append(groups[g], s[i])
 	}
 	res := make([]byte, n)
 	for _, v := range groups {
-		slices.SortFunc(v, func(i, j int) int {
-			return int(s[i]) - int(s[j])
-		})
+		cntSort(v)
 	}
-	idx := make(map[int]int)
+	idx := make([]int, n)
 	for i := range n {
 		g := uf.Find(i)
 		j := idx[g]
-		res[i] = s[groups[g][j]]
+		res[i] = groups[g][j]
 		idx[g]++
 	}
 	return string(res)
 }
 
+func cntSort(s []byte) {
+	cnt := [26]int{}
+	for _, c := range s {
+		cnt[c-'a']++
+	}
+	i := 0
+	for ch, c := range cnt {
+		for ; c > 0; c-- {
+			s[i] = byte(ch + 'a')
+			i++
+		}
+	}
+}
+
 type UnionFind struct {
-	parent []int
-	size   []int
+	p    []int
+	size []int
 }
 
 func NewUnionFind(n int) *UnionFind {
 	uf := &UnionFind{
-		parent: make([]int, n),
-		size:   make([]int, n),
+		p:    make([]int, n),
+		size: make([]int, n),
 	}
 	for i := range n {
-		uf.parent[i] = i
+		uf.p[i] = i
 		uf.size[i] = 1
 	}
 	return uf
 }
 
 func (uf *UnionFind) Find(x int) int {
-	for uf.parent[x] != x {
-		uf.parent[x] = uf.parent[uf.parent[x]] // Path compression
-		x = uf.parent[x]
+	for uf.p[x] != x {
+		uf.p[x] = uf.p[uf.p[x]] // Path compression
+		x = uf.p[x]
 	}
 	return x
 }
@@ -66,12 +74,6 @@ func (uf *UnionFind) Union(x, y int) {
 	if uf.size[x] < uf.size[y] {
 		x, y = y, x
 	}
-	uf.parent[y] = x
+	uf.p[y] = x
 	uf.size[x] += uf.size[y]
-}
-
-func (uf *UnionFind) Connected(x, y int) bool {
-	p1 := uf.Find(x)
-	p2 := uf.Find(y)
-	return p1 == p2
 }
