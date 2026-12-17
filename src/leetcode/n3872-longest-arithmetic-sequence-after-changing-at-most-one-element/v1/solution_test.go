@@ -1,4 +1,4 @@
-package n3872_longest_arithmetic_sequence_after_changing_at_most_one_element
+package v1
 
 import (
 	"LeetCode-Go/tst"
