@@ -2,8 +2,9 @@ package leetcode
 
 import (
 	list "LeetCode-Go/collections"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestDeleteNode1(t *testing.T) {

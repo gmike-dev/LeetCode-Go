@@ -1,4 +1,4 @@
-package bitmasks
+package backtracking
 
 func generateParenthesis(n int) []string {
 	var (

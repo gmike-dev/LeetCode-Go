@@ -2,8 +2,9 @@ package n1325_delete_leaves_with_a_given_value
 
 import (
 	. "LeetCode-Go/collections"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestRemoveLeafNodes1(t *testing.T) {

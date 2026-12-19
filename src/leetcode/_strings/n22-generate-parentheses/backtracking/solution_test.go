@@ -1,4 +1,4 @@
-package bitmasks
+package backtracking
 
 import (
 	"testing"
